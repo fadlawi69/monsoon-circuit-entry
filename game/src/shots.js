@@ -9,7 +9,12 @@ import { createWorld, stepWorld } from './world.js';
 const STEP = 1 / 60;
 const START_SECONDS = 4;
 const PLAY_SECONDS = 52;
-const DRIFT_SECONDS = 24;
+// Drift shot ends mid-drift in the final sweeper: at ~18.9 s the autopilot
+// is sliding hard (slide ~0.33, 299 px/s) with ~190 fresh tyre marks laid
+// in the last ~1.5 s directly behind the player car and a rival alongside.
+// Ending later (24 s, the old value) lands on the start straight after the
+// marks have faded, so the shot showed no drift at all.
+const DRIFT_SECONDS = 18.9;
 const END_LIMIT_SECONDS = 420;
 
 // Drive the player's car with the autopilot for `seconds` of race time.
